@@ -1,0 +1,24 @@
+stages:
+  - build
+
+build_frontend:
+  stage: build
+  image: node:18
+  script:
+    # if the my-app folder exists, install and build; otherwise do nothing
+    - |
+      if [ -d "my-app" ]; then
+        cd my-app
+        npm ci --silent || npm install --silent
+        npm run build --silent
+      elif [ -f "package.json" ]; then
+        npm ci --silent || npm install --silent
+        npm run build --silent
+      else
+        echo "No frontend to build"
+      fi
+  artifacts:
+    when: always
+    paths:
+      - my-app/dist/
+    expire_in: 1 day
