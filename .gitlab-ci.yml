@@ -1,19 +1,33 @@
 stages:
   - build
 
+# Build frontend with extra debug info to diagnose failures
 build_frontend:
   stage: build
   image: node:18
+  variables:
+    CI_DEBUG: "true"
   script:
-    # if the my-app folder exists, install and build; otherwise do nothing
+    - echo "CI debug: starting build job"
+    - echo "Current dir: $(pwd)"
+    - echo "Listing repository root:"
+    - ls -la
+    - echo "Node version:"; node -v || true
+    - echo "NPM version:"; npm -v || true
+    - echo "Checking for my-app folder and package.json"
+    - if [ -d "my-app" ]; then echo "Found my-app/"; ls -la my-app || true; fi
+    - if [ -f "package.json" ]; then echo "Found root package.json"; cat package.json || true; fi
     - |
       if [ -d "my-app" ]; then
         cd my-app
-        npm ci --silent || npm install --silent
-        npm run build --silent
+        echo "In my-app, listing files:"; ls -la || true
+        echo "Attempting npm ci (will fall back to npm install)";
+        npm ci || npm install || (echo "npm failed"; exit 2)
+        echo "Running build script:"; npm run build || (echo "build failed"; exit 3)
       elif [ -f "package.json" ]; then
-        npm ci --silent || npm install --silent
-        npm run build --silent
+        echo "Building at repo root"
+        npm ci || npm install || (echo "npm failed"; exit 2)
+        npm run build || (echo "build failed"; exit 3)
       else
         echo "No frontend to build"
       fi
@@ -21,4 +35,8 @@ build_frontend:
     when: always
     paths:
       - my-app/dist/
+      - my-app/build/
+      - my-app/npm-debug.log
     expire_in: 1 day
+  # Keep job logs visible for debugging
+  allow_failure: false
