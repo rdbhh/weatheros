@@ -1,48 +1,46 @@
-import React from 'react'
+// src/front/exa/components/DashboardMainCard.jsx
+import React from "react";
 
 const DashboardMainCard = ({ city, temperature, description, feelsLike, humidity, windSpeed }) => {
-  const today = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long'
-  })
+  const today = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
 
   return (
-    <div className="bg-gradient-to-br from-blue-500 to-cyan-500 text-white p-8 rounded-3xl shadow-xl w-full">
+    <div className="bg-linear-to-br from-blue-500 to-cyan-500 text-white p-10 rounded-3xl shadow-2xl w-full transition-transform hover:scale-105 duration-300">
       <div className="flex items-center justify-between gap-6">
         <div className="flex items-start gap-4">
-          <div className="w-20 h-20 bg-white/20 rounded-xl flex items-center justify-center text-3xl">☁</div>
+          <div className="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center text-4xl shadow-inner">☁</div>
           <div>
-            <h2 className="text-4xl font-bold leading-tight">{city || '—'}</h2>
-            <p className="text-white/80 mt-1">{today}</p>
-            <p className="mt-3 text-white/90">{description || ''}</p>
+            <h2 className="text-4xl font-extrabold leading-tight">{city || "—"}</h2>
+            <p className="text-white/80 mt-1 text-sm">{today}</p>
+            <p className="mt-3 text-lg text-white/90 capitalize">{description || ""}</p>
           </div>
         </div>
-
         <div className="text-right">
-          <div className="text-7xl font-extrabold">{temperature ?? '—'}°</div>
-          <div className="text-sm mt-2 text-white/90">Feels like {feelsLike ?? '—'}°</div>
+          <div className="text-8xl font-extrabold drop-shadow">{temperature ?? "—"}°</div>
+          <div className="text-sm mt-2 text-white/90">Feels like {feelsLike ?? "—"}°</div>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-4 text-slate-700">
+      <div className="mt-8 grid grid-cols-3 gap-6">
+        <div className="bg-linear-to-br from-white to-gray-100 rounded-2xl p-5 text-slate-700 shadow hover:shadow-lg transition">
           <div className="text-xs text-gray-500">Feels like</div>
-          <div className="text-lg font-semibold">{feelsLike ?? '—'}°</div>
+          <div className="text-lg font-semibold">{feelsLike ?? "—"}°</div>
         </div>
-
-        <div className="bg-white rounded-2xl p-4 text-slate-700">
+        <div className="bg-linear-to-br from-white to-gray-100 rounded-2xl p-5 text-slate-700 shadow hover:shadow-lg transition">
           <div className="text-xs text-gray-500">Humidity</div>
-          <div className="text-lg font-semibold">{humidity ?? '—'}%</div>
+          <div className="text-lg font-semibold">{humidity ?? "—"}%</div>
         </div>
-
-        <div className="bg-white rounded-2xl p-4 text-slate-700">
+        <div className="bg-linear-to-br from-white to-gray-100 rounded-2xl p-5 text-slate-700 shadow hover:shadow-lg transition">
           <div className="text-xs text-gray-500">Wind</div>
-          <div className="text-lg font-semibold">{windSpeed ?? '—'} m/s</div>
+          <div className="text-lg font-semibold">{windSpeed ?? "—"} m/s</div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DashboardMainCard
+export default DashboardMainCard;

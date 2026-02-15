@@ -1,37 +1,36 @@
-import React from 'react'
+// src/front/exa/components/ForecastList.jsx
+import React from "react";
 
 const ForecastList = ({ forecast = [] }) => {
-  // forecast: [{day, icon, high, low, chance}] optionally
-  const sample = [
-    { day: 'Today', icon: '☀️', high: '24', low: '18', chance: '20%' },
-    { day: 'Tue', icon: '⛅', high: '27', low: '19', chance: '0%' },
-    { day: 'Wed', icon: '🌧️', high: '21', low: '16', chance: '85%' },
-    { day: 'Thu', icon: '⛅', high: '22', low: '17', chance: '45%' },
-    { day: 'Fri', icon: '☀️', high: '28', low: '20', chance: '5%' },
-    { day: 'Sat', icon: '☀️', high: '29', low: '21', chance: '20%' },
-    { day: 'Sun', icon: '☁️', high: '25', low: '19', chance: '15%' },
-  ]
-
-  const list = forecast.length ? forecast : sample
+  if (!forecast || forecast.length === 0) {
+    return (
+      <div className="bg-white rounded-3xl shadow-xl p-6 w-full max-w-lg mx-auto text-center text-gray-500">
+        <p>No forecast data yet. Search for a city to load weather.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-white rounded-2xl p-4 shadow-sm w-full">
-      <div className="text-sm font-semibold mb-3">7-Day Forecast</div>
-      <div className="space-y-3">
-        {list.map((f, i) => (
-          <div key={i} className="flex items-center justify-between">
-            <div className="w-20 text-sm text-gray-600">{f.day}</div>
-            <div className="flex items-center gap-3">
-              <div className="text-xl">{f.icon}</div>
-              <div className="text-sm text-gray-700">{f.high}°</div>
-              <div className="text-xs text-gray-400">{f.low}°</div>
+    <div className="bg-white rounded-3xl shadow-xl p-6 w-full max-w-lg mx-auto">
+      <h3 className="text-lg font-bold text-blue-700 mb-4">7-Day Forecast</h3>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {forecast.map((f, i) => (
+          <div
+            key={i}
+            className="bg-linear-to-br from-blue-100 to-blue-200 rounded-xl p-3 shadow hover:scale-105 transition-transform duration-300"
+          >
+            <div className="text-sm font-semibold text-gray-700">{f.day}</div>
+            <div className="flex items-center gap-2 mt-2">
+              <span className="text-2xl">{f.icon}</span>
+              <span className="text-gray-800 font-bold">{f.high}°</span>
+              <span className="text-gray-500 text-xs">{f.low}°</span>
             </div>
-            <div className="text-xs text-gray-400 w-12 text-right">{f.chance}</div>
+            <div className="text-xs text-gray-600 mt-1">Chance: {f.chance}</div>
           </div>
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ForecastList
+export default ForecastList;

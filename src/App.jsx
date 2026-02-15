@@ -1,12 +1,11 @@
 // src/App.jsx
 import React from "react";
-import MainPage from "./front/exa/mainpage";  
-import WeatherDisplay from "./front/exa/WeatherDisplay";  
+import MainPage from "./front/exa/mainpage";
+
 function App() {
   return (
-    <div>
-      <MainPage />  {/* This will show your main page */}
-      <WeatherDisplay />
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 font-sans">
+      <MainPage />
     </div>
   );
 }
