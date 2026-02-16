@@ -32,17 +32,27 @@ const RadarMap = ({ radar }) => {
   const mapSrc = `https://www.google.com/maps?q=${lat},${lon}&z=8&output=embed`;
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl p-6 w-full max-w-lg mx-auto transition-transform hover:scale-105 duration-300">
+    <div className="bg-linear-gradient-to-r from-indigo-100 via-blue-100 to-cyan-100 rounded-3xl shadow-xl p-6 w-full max-w-lg mx-auto transition-transform hover:scale-105 duration-300">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-bold text-blue-700">Radar Map</h3>
-        <a href="#" onClick={(e)=>e.preventDefault()} className="text-sm text-blue-500 hover:underline">Open Map</a>
+        <a
+          href="#"
+          onClick={(e) => e.preventDefault()}
+          className="text-sm text-indigo-600 hover:underline"
+        >
+          Open Map
+        </a>
       </div>
       <div className="h-64 rounded-xl overflow-hidden shadow-inner">
         {leafletModules && !leafletError ? (
           (() => {
             const { MapContainer, TileLayer, Marker } = leafletModules;
             return (
-              <MapContainer center={[lat, lon]} zoom={8} className="w-full h-full">
+              <MapContainer
+                center={[lat, lon]}
+                zoom={8}
+                className="w-full h-full rounded-xl"
+              >
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
                 <Marker position={[lat, lon]} />
               </MapContainer>
@@ -52,7 +62,7 @@ const RadarMap = ({ radar }) => {
           <iframe
             title="radar-map"
             src={mapSrc}
-            className="w-full h-full border-0"
+            className="w-full h-full border-0 rounded-xl"
             loading="lazy"
           />
         )}
