@@ -59,7 +59,7 @@ cd backend
 php artisan test
 ```
 
-The tests fake Open-Meteo and use an in-memory database, so they run offline. GitLab CI builds the frontend, runs these tests and runs GitLab's security scans on every push.
+The tests fake Open-Meteo and use an in-memory database, so they run offline. GitHub Actions builds and lints the frontend and runs these tests on every push.
 
 ## Note
 
