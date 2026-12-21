@@ -1,42 +1,49 @@
 stages:
   - build
+  - test
+  - secret-detection
 
-# Build frontend with extra debug info to diagnose failures
-build_frontend:
+# GitLab's security scans (kept from the original setup)
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+variables:
+  SECRET_DETECTION_ENABLED: "true"
+
+frontend:
   stage: build
-  image: node:18
-  variables:
-    CI_DEBUG: "true"
+  image: node:22-alpine
+  cache:
+    key:
+      files: [frontend/package-lock.json]
+    paths: [frontend/node_modules/]
   script:
-    - echo "CI debug: starting build job"
-    - echo "Current dir: $(pwd)"
-    - echo "Listing repository root:"
-    - ls -la
-    - echo "Node version:"; node -v || true
-    - echo "NPM version:"; npm -v || true
-    - echo "Checking for my-app folder and package.json"
-    - if [ -d "my-app" ]; then echo "Found my-app/"; ls -la my-app || true; fi
-    - if [ -f "package.json" ]; then echo "Found root package.json"; cat package.json || true; fi
-    - |
-      if [ -d "my-app" ]; then
-        cd my-app
-        echo "In my-app, listing files:"; ls -la || true
-        echo "Attempting npm ci (will fall back to npm install)";
-        npm ci || npm install || (echo "npm failed"; exit 2)
-        echo "Running build script:"; npm run build || (echo "build failed"; exit 3)
-      elif [ -f "package.json" ]; then
-        echo "Building at repo root"
-        npm ci || npm install || (echo "npm failed"; exit 2)
-        npm run build || (echo "build failed"; exit 3)
-      else
-        echo "No frontend to build"
-      fi
+    - cd frontend
+    - npm ci
+    - npm run lint
+    - npm run build
   artifacts:
-    when: always
-    paths:
-      - my-app/dist/
-      - my-app/build/
-      - my-app/npm-debug.log
-    expire_in: 1 day
-  # Keep job logs visible for debugging
-  allow_failure: false
+    paths: [frontend/dist/]
+    expire_in: 1 week
+
+backend:
+  stage: test
+  image: composer:2
+  cache:
+    key:
+      files: [backend/composer.lock]
+    paths: [backend/vendor/]
+  script:
+    - cd backend
+    - composer install --no-interaction --prefer-dist --no-progress
+    - cp .env.example .env
+    - php artisan key:generate
+    # phpunit.xml runs the tests on an in-memory SQLite database and fakes Open-Meteo, so no MySQL is needed here
+    - php artisan test
+
+sast:
+  stage: test
+
+secret_detection:
+  stage: secret-detection
