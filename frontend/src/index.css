@@ -264,7 +264,7 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .panel { padding: var(--space-5) var(--space-6); }
 .panel h2 { font-size: 1.125rem; font-weight: 650; margin-bottom: var(--space-4); }
 
-.hours { display: grid; grid-auto-flow: column; grid-auto-columns: 76px; gap: var(--space-2); margin: 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.hours { display: grid; grid-auto-flow: column; grid-auto-columns: 76px; gap: var(--space-2); margin: 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--track) transparent; scroll-snap-type: x proximity; }
 .hours__slot {
   display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-1);
   border-radius: var(--radius-md); scroll-snap-align: start;
