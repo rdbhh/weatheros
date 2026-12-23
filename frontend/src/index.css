@@ -162,7 +162,7 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .btn--ghost:hover { background: var(--glass-strong); }
 
 /* ---------- Top bar ---------- */
-.bar { position: sticky; top: 0; z-index: 10; padding-top: var(--space-4); }
+.app > .bar { position: sticky; top: 0; z-index: 10; padding-top: var(--space-4); }
 .bar__inner { display: flex; align-items: center; gap: var(--space-4); }
 .wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
 .wordmark:hover { color: var(--sky-blue); }
