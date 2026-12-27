@@ -2,6 +2,8 @@
 
 Search any city and see its weather now, the next 24 hours and the week: temperature, wind, humidity, pressure, UV, air quality, sunrise and sunset. The background changes with the weather: a sunny sky, stars at night, rain, snow or a storm. Save your favourite cities to open them in one click.
 
+**All my projects:** [reda-bouich.vercel.app](https://reda-bouich.vercel.app/)
+
 ![WeatherOS at night in Rabat](docs/night-rabat.png)
 
 | Rain in Tokyo | On a phone |
