@@ -10,4 +10,6 @@ export default defineConfig({
       },
     }),
   ],
+  // WeatherOS runs on its own port so it doesn't clash with other projects on 5173
+  server: { port: 5175 },
 })
