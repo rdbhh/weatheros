@@ -43,7 +43,7 @@ In a second terminal:
 ```bash
 cd frontend
 npm install
-npm run dev                   # http://localhost:5173
+npm run dev                   # http://localhost:5175
 ```
 
 The frontend calls `http://localhost:8000` by default. To change it, copy `frontend/.env.example` to `frontend/.env` and edit `VITE_API_URL`.
